@@ -1,0 +1,34 @@
+card: playlist
+platforms:
+  - x
+  - instagram
+screen:
+  title: "Meet the service"
+  sub: "Pick a playlist, he'll introduce it"
+image:
+videoLine: |-
+  Good evening. I'm Pete Tong. I'm not, obviously. I'm a computer with his voice and none of his air miles. Pick a playlist, and I'll introduce it to your mates.
+dedicationIntro:
+playlist:
+playlistName:
+playlistUrl:
+dedicationUrl:
+caption:
+  x: |-
+    We built a Pete Tong who never sleeps, never gets booked and never asks for a rider. Pick a playlist, he'll introduce it, you send it to a mate. What could possibly go a bit… you know. https://petetongisai.com
+
+    AI fan project, not affiliated with Pete Tong or the BBC.
+  instagram: |-
+    We built a Pete Tong who never sleeps, never gets booked and never asks for a rider. Pick a playlist, he'll introduce it, you send it to a mate. What could possibly go a bit… you know. Link in bio.
+
+    AI fan project, not affiliated with Pete Tong or the BBC.
+hashtags:
+  - "#PeteTong"
+  - "#ItsAIGonePete"
+  - "#Radio1Dance"
+  - "#HouseMusic"
+  - "#DanceMusic"
+notes:
+  - "Post Thu 31 Dec 2026, 6pm UK"
+  - "Draft wording, not approved by Krister yet"
+  - "Links to the site itself, so no playlist or Dedication is needed"

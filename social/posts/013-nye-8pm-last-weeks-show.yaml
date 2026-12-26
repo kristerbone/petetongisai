@@ -1,0 +1,35 @@
+card: up
+platforms:
+  - x
+  - instagram
+screen:
+  sub: "The Rave Lounge · Radio 1 Dance"
+  ticker: "Pete Tong · The Rave Lounge · Radio 1 Dance · New Year's Eve"
+image:
+videoLine: |-
+  The Rave Lounge is open, and the real me is on later. Here's last week's show to warm you up. Same tunes, cheaper Pete.
+dedicationIntro:
+playlist:
+playlistName:
+playlistUrl:
+dedicationUrl:
+caption:
+  x: |-
+    The Rave Lounge is on now on Radio 1 Dance, with the real Pete later. Here's the tracklist from his last show, introduced by the cheaper one. {dedication}
+
+    AI fan project, not affiliated with Pete Tong or the BBC.
+  instagram: |-
+    The Rave Lounge is on now on Radio 1 Dance, with the real Pete later. Here's the tracklist from his last show, introduced by the cheaper one. Link in bio.
+
+    AI fan project, not affiliated with Pete Tong or the BBC.
+hashtags:
+  - "#PeteTong"
+  - "#ItsAIGonePete"
+  - "#Radio1Dance"
+  - "#HouseMusic"
+  - "#DanceMusic"
+notes:
+  - "Post Thu 31 Dec 2026, 8pm UK"
+  - "Draft wording, not approved by Krister yet"
+  - "Playlist link still to come from Krister, then the Dedication intro and link"
+  - "Pete's set time is not confirmed: check he is on after 8pm"

@@ -1,0 +1,34 @@
+card: playlist
+platforms:
+  - x
+  - instagram
+screen:
+  title: "{playlistName}"
+  sub: "2026 releases"
+image:
+videoLine: |-
+  Two hours left of 2026, so here are its freshest records. At midnight they're officially old. Be quick.
+dedicationIntro: |-
+  The freshest records of 2026, fresh off the radio. If you're early, you're early. Press play and find your next favourite.
+playlist: class-of-2026
+playlistName:
+playlistUrl:
+dedicationUrl:
+caption:
+  x: |-
+    Two hours left to call these new. The top 2026 releases Pete played on Radio 1. {dedication}
+
+    AI fan project, not affiliated with Pete Tong or the BBC.
+  instagram: |-
+    Two hours left to call these new. The top 2026 releases Pete played on Radio 1. Link in bio.
+
+    AI fan project, not affiliated with Pete Tong or the BBC.
+hashtags:
+  - "#PeteTong"
+  - "#ItsAIGonePete"
+  - "#Radio1Dance"
+  - "#NewMusic"
+notes:
+  - "Post Thu 31 Dec 2026, 10pm UK"
+  - "Draft wording, not approved by Krister yet"
+  - "Dedication intro is copied unchanged from post 010"
