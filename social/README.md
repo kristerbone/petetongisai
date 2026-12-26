@@ -1,12 +1,12 @@
 # Social posts
 
-Posts for the @petetongisai accounts on X and Instagram. Each post is one numbered file in `posts/` (`001-coming-up.json`, `002-on-air.json`, …). A post is either an animated video card (**Coming up**, **On air**, **Off air**) with Pete's synthesised voice, or a ready-made image, plus captions, and it links to a Dedication that carries another Pete Intro and plays the Spotify playlist. Every card says "Fan-made · synthesised voice".
+Posts for the @petetongisai accounts on X and Instagram. Each post is one numbered file in `posts/` (`001-coming-up.yaml`, `002-on-air.yaml`, …). A post is either an animated video card (**Coming up**, **On air**, **Off air**) with Pete's synthesised voice, or a ready-made image, plus captions, and it links to a Dedication that carries another Pete Intro and plays the Spotify playlist. Every card says "Fan-made · synthesised voice".
 
 ## The flow
 
 ```bash
-npm run new -- spring-mix --from 004   # 1. next numbered post (012-spring-mix.json), copied from 004
-# 2. edit posts/012-spring-mix.json: captions, Pete's lines, playlist (see below)
+npm run new -- spring-mix --from 004   # 1. next numbered post (012-spring-mix.yaml), copied from 004
+# 2. edit posts/012-spring-mix.yaml: captions, Pete's lines, playlist (see below)
 npm run review -- 012                  # 3. read it in one place; lists what's missing
 npm run preview -- 012                 # (any time) a review page: image or video, captions, intro audio
 npm run dedicate -- 012                # 4. render the Dedication's Intro, to listen to
@@ -17,32 +17,46 @@ npm run export -- 012                  # 7. render the MP4s into exports/
 
 Posts are picked by number (`012`) or full id (`012-spring-mix`); several can be listed, and no number means all posts. `review` exits with an error while anything is missing, so it is a checklist as well as a preview. `npm run new` without `--from` starts from a blank template: `--card up|on|off|image` picks the type.
 
-One-off setup (needs Node and `ffmpeg`, e.g. `brew install ffmpeg`): `npm install` and `npx playwright install chromium` in this folder.
+One-off setup in this folder: `npm install` (every command needs it). To render videos you also need `ffmpeg` (e.g. `brew install ffmpeg`) and `npx playwright install chromium`.
 
 ## What's in a post
 
-`posts/NNN-name.json`. Every post has the same fields in the same order, empty ones included; after editing by hand run `npm run format` to restore that (it adds missing fields and reorders). For example `002-on-air.json`:
+Posts are YAML. Pete's lines and the captions sit under a `|-`, indented, and are used exactly as typed: no quotes or escapes needed, and a line break in the file is a line break in the post.
+
+```yaml
+caption:
+  x: |-
+    Live now on BBC Sounds: {bbc}. Here's the Hot Mix. {dedication}
+
+    A second paragraph, if you want one.
+```
+
+- To fill in an empty field, type after the colon (`dedicationIntro: Press play.`), or use `|-` as above for anything longer.
+- Outside a `|-` block, put quotes around text that starts with `#` or `{`, or contains `: ` or ` #`: `- "#PeteTong"`, `title: "{playlistName}"`. The commands stop and name the field if one of these goes wrong.
+- `# like this` is a comment, for notes to each other. Keep comments on their own line.
+
+`posts/NNN-name.yaml`. Every post has the same fields in the same order, empty ones included; after editing by hand run `npm run format` to restore that (it adds missing fields and reorders, and keeps your comments). For example `002-on-air.yaml`:
 
 | Field | What it is |
 |---|---|
 | `card` | `up` (Coming up), `on` (On air), `off` (Off air) or `playlist` (the pink playlist card with a spinning turntable; set `screen.title` to `{playlistName}` and `screen.sub` to the date line): which animated card. Or `image`: a ready-made picture, with `image` set to its path (relative to the post file); `export` skips it and no `videoLine` is needed. |
-| `platforms` | Which captions the post needs: `["x", "instagram"]`, or `["instagram"]` for no X caption. |
+| `platforms` | Which captions the post needs: `x` and `instagram`, or just `instagram` for no X caption. |
 | `hashtags` | List, shown by `review` (Instagram's limit is 5; `review` flags more). |
 | `notes` | List of things to check before posting; shown by `review`. |
-| `screen` | Optional wording on the card: `sub` (the line under the title) and `ticker` (Coming up only). Leave `{}` for the defaults. |
+| `screen` | Optional wording on the card: `sub` (the line under the title) and `ticker` (Coming up only). Leave it as `{}` for the defaults. |
 | `videoLine` | What Pete says **in the video**, the hook. Under 200 characters. |
 | `dedicationIntro` | What Pete says **in the Dedication**, the Intro people hear on the site before the music. Under 200 characters. |
-| `playlist` | Optional shortcut: a key from `playlists.json` (e.g. `hot-mix-heroes`) fills in `playlistName` and `playlistUrl` below, unless you set them. |
+| `playlist` | Optional shortcut: a key from `playlists.yaml` (e.g. `hot-mix-heroes`) fills in `playlistName` and `playlistUrl` below, unless you set them. |
 | `playlistName` | The playlist's name, for captions and on-screen text (e.g. "Pete Tong · 13 Nov 2026"). |
 | `playlistUrl` | The Spotify playlist the Dedication plays. |
 | `dedicationUrl` | The permanent Dedication link. Filled in by `npm run dedicate -- <post> --create`. |
 | `caption.x`, `caption.instagram` | The post text for each platform. |
 
-In captions, and in the values of `screen` (so a card can show `"sub": "{playlistName}"`), `{dedication}`, `{playlist}`, `{playlistName}`, `{time}` and `{bbc}` are replaced from the post's fields and from `config.json` (`time`, `bbcLink`). X counts every link as 23 characters, and `review` checks the 280 limit with that in mind. Instagram captions can't hold clickable links, so they say "Link in bio": put that post's Dedication in the bio, or use a Story link sticker.
+In captions, and in the values of `screen` (so a card can show `sub: "{playlistName}"`), `{dedication}`, `{playlist}`, `{playlistName}`, `{time}` and `{bbc}` are replaced from the post's fields and from `config.yaml` (`time`, `bbcLink`). X counts every link as 23 characters, and `review` checks the 280 limit with that in mind. Instagram captions can't hold clickable links, so they say "Link in bio": put that post's Dedication in the bio, or use a Story link sticker.
 
 ### Playlists
 
-`playlists.json` lists the public playlists of our Spotify account ([Pete Tong Is AI](https://open.spotify.com/user/31z6eksx5qfpag7yj26cof6rdjby)), each with a short `title` (for designs and captions), the full Spotify `name` and its `url`. Set a post's `"playlist": "hot-mix-heroes"` and the name and link follow. A new playlist is one entry added by hand: Spotify's API refuses to list a user's playlists for this app (403), so there's no sync command. A post's own playlist can go straight into `playlistName` and `playlistUrl` without an entry.
+`playlists.yaml` lists the public playlists of our Spotify account ([Pete Tong Is AI](https://open.spotify.com/user/31z6eksx5qfpag7yj26cof6rdjby)), each with a short `title` (for designs and captions), the full Spotify `name` and its `url`. Set a post's `playlist: hot-mix-heroes` and the name and link follow. A new playlist is one entry added by hand: Spotify's API refuses to list a user's playlists for this app (403), so there's no sync command. A post's own playlist can go straight into `playlistName` and `playlistUrl` without an entry.
 
 ### Permanent Dedications
 
@@ -56,8 +70,8 @@ Posts that already have a `dedicationUrl` are skipped, so re-running never makes
 ## Files
 
 - `posts/`: all the posts, one numbered file each.
-- `config.json`: the show `time` and `bbcLink` used by captions.
-- `playlists.json`: the Spotify account's playlists.
+- `config.yaml`: the show `time` and `bbcLink` used by captions.
+- `playlists.yaml`: the Spotify account's playlists.
 - `instagram/`: Jennifer's draft Instagram images and original notes; posts 004 onward use her images.
 - `status-animations.html`: the three CSS-animated cards. Open it to preview; the Format buttons switch between square and 9:16. `?card=up|on|off` shows one card full size.
 - `preview.mjs` builds `preview/index.html` (git-ignored) for reviewing posts: open it through a local web server rooted at the repo, e.g. `http://localhost:8080/social/preview/index.html`.
