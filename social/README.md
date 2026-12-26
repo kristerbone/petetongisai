@@ -25,7 +25,7 @@ One-off setup (needs Node and `ffmpeg`, e.g. `brew install ffmpeg`): `npm instal
 
 | Field | What it is |
 |---|---|
-| `card` | `up` (Coming up), `on` (On air), `off` (Off air) or `playlist` (the pink playlist card with a spinning turntable; set `screen.title` to `{playlistName}` and `screen.sub` to the date line): which animated card. Or `image`: a ready-made picture, with `image` set to its path (relative to the post file); `export` skips it and no `videoLine` is needed. |
+| `card` | `up` (Coming up), `on` (On air), `off` (Off air) or `playlist` (the playlist card; set `screen.title` to `{playlistName}` and `screen.sub` to the date line): which animated card. Or `image`: a ready-made picture, with `image` set to its path (relative to the post file); `export` skips it and no `videoLine` is needed. |
 | `platforms` | Which captions the post needs: `["x", "instagram"]`, or `["instagram"]` for no X caption. |
 | `hashtags` | List, shown by `review` (Instagram's limit is 5; `review` flags more). |
 | `notes` | List of things to check before posting; shown by `review`. |
@@ -58,8 +58,7 @@ Posts that already have a `dedicationUrl` are skipped, so re-running never makes
 - `posts/`: all the posts, one numbered file each.
 - `config.json`: the show `time` and `bbcLink` used by captions.
 - `playlists.json`: the Spotify account's playlists.
-- `instagram/`: Jennifer's draft Instagram images and original notes; posts 004 onward use her images.
-- `status-animations.html`: the three CSS-animated cards. Open it to preview; the Format buttons switch between square and 9:16. `?card=up|on|off` shows one card full size.
+- `status-animations.html`: the four CSS-animated cards, one design: brand, spinning turntable, headline, a line under it. The turntable shows the state (Coming up: slow with an amber blink; On air: fast with a red pulse; Off air: spins down and the arm lifts; Playlist: steady with an orange glow). Open it to preview; the Format buttons switch between square and 9:16. `?card=up|on|off` shows one card full size.
 - `preview.mjs` builds `preview/index.html` (git-ignored) for reviewing posts: open it through a local web server rooted at the repo, e.g. `http://localhost:8080/social/preview/index.html`.
 - `lib.mjs`, `review.mjs`, `new-post.mjs`, `dedicate.mjs` (with `site/scripts/dedicate.mjs`), `render-audio.mjs`, `export.mjs`: the scripts behind the commands above.
 - `audio/` and `exports/`: generated (git-ignored; regenerate any time).
