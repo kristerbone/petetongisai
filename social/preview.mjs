@@ -1,6 +1,6 @@
 // Build a review page for some posts: the image or video, caption and hashtags as they would be posted,
 // the playlist and Dedication links, and the Dedication intro with its audio (if rendered):
-//   node preview.mjs [008 009 ...]      (default: all posts)    ->  preview/index.html
+//   node preview.mjs [001 002 ...]      (default: all posts)    ->  preview/index.html
 // Open it through any local web server rooted at the repo, e.g. http://localhost:8080/social/preview/index.html
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
