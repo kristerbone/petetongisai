@@ -1,21 +1,21 @@
 # Social posts
 
-Posts for the @petetongisai accounts on X and Instagram. Each post is one numbered file in `posts/` (`001-coming-up.yaml`, `002-on-air.yaml`, …). A post is either an animated video card (**Coming up**, **On air**, **Off air**) with Pete's synthesised voice, or a ready-made image, plus captions, and it links to a Dedication that carries another Pete Intro and plays the Spotify playlist. Every card says "Fan-made · synthesised voice".
+Posts for the @petetongisai accounts on X and Instagram. Each post is one numbered file in `posts/` (`001-nye-6pm-meet-the-service.yaml`, `002-nye-8pm-last-weeks-show.yaml`, …). A post is either an animated video card (**Coming up**, **On air**, **Off air**) with Pete's synthesised voice, or a ready-made image, plus captions, and it links to a Dedication that carries another Pete Intro and plays the Spotify playlist. Every card says "Fan-made · synthesised voice".
 
 ## The flow
 
 ```bash
-npm run new -- spring-mix --from 004   # 1. next numbered post (012-spring-mix.yaml), copied from 004
-# 2. edit posts/012-spring-mix.yaml: captions, Pete's lines, playlist (see below)
-npm run review -- 012                  # 3. read it in one place; lists what's missing
-npm run preview -- 012                 # (any time) a review page: image or video, captions, intro audio
-npm run dedicate -- 012                # 4. render the Dedication's Intro, to listen to
-npm run dedicate -- 012 --create       # 5. make the permanent Dedication on production; link saved into the post
-npm run audio -- 012                   # 6. render Pete's video line (uses a little Modal credit)
-npm run export -- 012                  # 7. render the MP4s into exports/
+npm run new -- spring-mix --from 003   # 1. next numbered post (006-spring-mix.yaml), copied from 003
+# 2. edit posts/006-spring-mix.yaml: captions, Pete's lines, playlist (see below)
+npm run review -- 006                  # 3. read it in one place; lists what's missing
+npm run preview -- 006                 # (any time) a review page: image or video, captions, intro audio
+npm run dedicate -- 006                # 4. render the Dedication's Intro, to listen to
+npm run dedicate -- 006 --create       # 5. make the permanent Dedication on production; link saved into the post
+npm run audio -- 006                   # 6. render Pete's video line (uses a little Modal credit)
+npm run export -- 006                  # 7. render the MP4s into exports/
 ```
 
-Posts are picked by number (`012`) or full id (`012-spring-mix`); several can be listed, and no number means all posts. `review` exits with an error while anything is missing, so it is a checklist as well as a preview. `npm run new` without `--from` starts from a blank template: `--card up|on|off|image` picks the type.
+Posts are picked by number (`006`) or full id (`006-spring-mix`); several can be listed, and no number means all posts. `review` exits with an error while anything is missing, so it is a checklist as well as a preview. `npm run new` without `--from` starts from a blank template: `--card up|on|off|image` picks the type.
 
 One-off setup in this folder: `npm install` (every command needs it). To render videos you also need `ffmpeg` (e.g. `brew install ffmpeg`) and `npx playwright install chromium`.
 
@@ -35,7 +35,7 @@ caption:
 - Outside a `|-` block, put quotes around text that starts with `#` or `{`, or contains `: ` or ` #`: `- "#PeteTong"`, `title: "{playlistName}"`. The commands stop and name the field if one of these goes wrong.
 - `# like this` is a comment, for notes to each other. Keep comments on their own line.
 
-`posts/NNN-name.yaml`. Every post has the same fields in the same order, empty ones included; after editing by hand run `npm run format` to restore that (it adds missing fields and reorders, and keeps your comments). For example `002-on-air.yaml`:
+`posts/NNN-name.yaml`. Every post has the same fields in the same order, empty ones included; after editing by hand run `npm run format` to restore that (it adds missing fields and reorders, and keeps your comments). For example `002-nye-8pm-last-weeks-show.yaml`:
 
 | Field | What it is |
 |---|---|
@@ -63,7 +63,7 @@ In captions, and in the values of `screen` (so a card can show `sub: "{playlistN
 The posts link to **permanent** Dedications: they never Fade after 30 days, and their page has no "click here to remove it" button, so a stranger can't delete a link we've posted. Visitors can't make permanent ones; only the `dedicate` command can. It uses `dedicationIntro` and `playlistUrl`, and fills in `dedicationUrl` for you:
 
 1. `npm run dedicate` renders each Intro in Pete's voice to `audio/<post>-dedication.wav` (a post is picked up when it has a `dedicationIntro` and `playlistUrl` and no `dedicationUrl`). Nothing touches the site yet. Listen, edit the text if needed, re-run (a changed text is re-rendered; unchanged text keeps the take you heard).
-2. `npm run dedicate -- 012 --create` stores that Dedication on production (AWS credentials from the `petetongisai` profile, as for `npm run deploy` in `site/`) and writes `https://petetongisai.com/d/<id>` into `dedicationUrl`. `--create` needs post numbers or `--all`, so it never makes Dedications by surprise.
+2. `npm run dedicate -- 006 --create` stores that Dedication on production (AWS credentials from the `petetongisai` profile, as for `npm run deploy` in `site/`) and writes `https://petetongisai.com/d/<id>` into `dedicationUrl`. `--create` needs post numbers or `--all`, so it never makes Dedications by surprise.
 
 Posts that already have a `dedicationUrl` are skipped, so re-running never makes duplicates. To remove one, delete its record in the production `Dedications` table (the audio goes with it). The site must be deployed with permanent-Dedication support first (`npm run deploy` in `site/`), or the pages would still show the remove button and fade after 30 days.
 

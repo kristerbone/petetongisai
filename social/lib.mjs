@@ -114,7 +114,7 @@ export function loadPosts() {
 	});
 }
 
-/** Pick posts by number ("002") or full id ("002-on-air"); no numbers means all. Returns [posts, restOfArgs, explicit]. */
+/** Pick posts by number ("002") or full id ("002-nye-8pm-last-weeks-show"); no numbers means all. Returns [posts, restOfArgs, explicit]. */
 export function pickPosts(args) {
 	const all = loadPosts();
 	const wanted = args.filter((a) => /^\d{3}(-.+)?$/.test(a));
