@@ -80,7 +80,7 @@ export default $config({
         ],
       },
       environment: {
-        MODAL_VOICE_URL: "https://krister-bone--pete-voice-api.modal.run",
+        MODAL_VOICE_URL: "https://krister-bone--pete-voice-v2-api.us-east.modal.run",
         MODAL_PROXY_TOKEN_ID: modalTokenId.value,
         MODAL_PROXY_TOKEN_SECRET: modalTokenSecret.value,
         FADE_AFTER_DAYS,

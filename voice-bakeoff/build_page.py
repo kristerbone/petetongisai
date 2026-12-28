@@ -17,15 +17,16 @@ def score(model, ref_id, line_id):
 rows = []
 for ref in REFS:
     rows.append(f'<h2>{ref["id"]} <audio controls preload="none" src="../{ref["file"]}"></audio></h2>'
-                f'<p class="ref">Real Pete: “{html.escape(ref["text"])}”</p><table><tr><th>Line</th>'
-                + "".join(f'<th>{m["model"]}</th>' for m in models) + "</tr>")
-    for line in LINES:
+                f'<p class="ref">Real Pete: “{html.escape(ref["text"])}”</p><table><tr><th>Model</th>'
+                + "".join(f'<th>{line["kind"]}<br><small>{html.escape(line["text"])}</small></th>' for line in LINES)
+                + "</tr>")
+    for m in models:
         cells = []
-        for m in models:
+        for line in LINES:
             r = by.get((m["model"], ref["id"], line["id"]))
             cells.append(f'<td><audio controls preload="none" src="{r["file"][4:]}"></audio><br><small>{r["render_s"]}s{score(m["model"], ref["id"], line["id"])}</small></td>'
                          if r else "<td>—</td>")
-        rows.append(f'<tr><td><b>{line["kind"]}</b><br><small>{html.escape(line["text"])}</small></td>{"".join(cells)}</tr>')
+        rows.append(f'<tr><td><b>{m["model"]}</b></td>{"".join(cells)}</tr>')
     rows.append("</table>")
 
 summary = "".join(f'<li><b>{m["model"]}</b>: load {m["load_s"]}s, avg render '
@@ -33,5 +34,5 @@ summary = "".join(f'<li><b>{m["model"]}</b>: load {m["load_s"]}s, avg render '
 (out / "index.html").write_text(f"""<!doctype html><meta charset="utf-8"><title>Voice bake-off</title>
 <style>body{{font:15px system-ui;max-width:1200px;margin:24px auto;padding:0 16px}}table{{border-collapse:collapse;width:100%}}
 td,th{{border:1px solid #ccc;padding:6px;vertical-align:top}}audio{{width:220px}}.ref{{color:#555}}</style>
-<h1>Pete voice bake-off (zero-shot, M2 Pro)</h1><ul>{summary}</ul>{''.join(rows)}""")
+<h1>Pete voice bake-off</h1><ul>{summary}</ul>{''.join(rows)}""")
 print("wrote", out / "index.html")
