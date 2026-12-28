@@ -63,7 +63,15 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 ```
 Suggestions from Jen, for Krister to decide. Script above not changed.
 
-Pete says in the video: alternatives to "I'm a computer with his voice and none of his air miles."
+Overall: 001 needs to be much punchier. Full replacement lines for the video:
+- Favourite: "It's AI gone Pete Tong. His voice, none of his air miles. Pick a playlist. I'll introduce it to your mates."
+- "The real Pete's busy tonight. I'm AI. I'm always free. Pick a playlist, and I'll introduce it to your mates."
+- "Good evening. I'm not Pete Tong. I'm AI. You pick the playlist, I'll do the talking."
+
+Punchier caption to match (X; for Instagram, swap the link for "Link in bio."). Keep the "AI fan project" line underneath:
+- "It's AI gone Pete Tong. Pick a playlist, he'll introduce it, you send it to a mate. https://petetongisai.com"
+
+Or keep the script and change one phrase. Alternatives to "I'm a computer with his voice and none of his air miles."
 - Favourite: "I'm the AI one, with his voice and none of his air miles."
 - "I'm what happens when you leave his voice near a laptop."
 - "I'm his voice, some code and none of his air miles."
