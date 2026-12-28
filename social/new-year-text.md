@@ -61,7 +61,13 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 **Comments**
 
 ```
+Suggestions from Jen, for Krister to decide. Script above not changed.
 
+Pete says in the video: alternatives to "I'm a computer with his voice and none of his air miles."
+- Favourite: "I'm the AI one, with his voice and none of his air miles."
+- "I'm what happens when you leave his voice near a laptop."
+- "I'm his voice, some code and none of his air miles."
+- "I'm the one who lives in a laptop. He gets Ibiza."
 ```
 
 ---
@@ -127,7 +133,15 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 **Comments**
 
 ```
+Suggestions from Jen, for Krister to decide. Script above not changed.
 
+Pete says in the video: alternatives to "Same tunes, cheaper Pete."
+- Favourite: "Same tunes, artificial Tong."
+- "Same tunes, no pulse."
+- "Same tunes, Pete from concentrate."
+- "All of the Tong, none of the cheek."
+
+X and Instagram captions: if the video line changes, "introduced by the cheaper one" should change to match, e.g. "introduced by the artificial one".
 ```
 
 ---
@@ -307,5 +321,16 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 **Comments**
 
 ```
+Suggestions from Jen, for Krister to decide. Script above not changed.
 
+Pete says in the video: "it's freezing" is only true in some places, so say it's winter or similar instead.
+- Favourite: "Your head hurts, summer's miles away, and Ibiza is calling."
+- "Your head hurts, it's the middle of winter, and Ibiza is calling."
+- "Your head hurts, it's January, and Ibiza is calling."
+
+Or a cheekier version about Pete living in LA, which avoids the weather altogether (check he still lives there before using):
+- Favourite, full line: "Happy New Year. The real Pete lives in LA. I live in AI. Only one of us has a tan. Ibiza is calling, so close your eyes and press play. I'll talk quietly."
+- "He's got LA. I've got a LAN cable."
+- "He woke up in LA. I woke up in a laptop."
+- "He's got palm trees. I've got a cooling fan."
 ```
