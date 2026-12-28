@@ -61,21 +61,20 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 **Comments**
 
 ```
-Suggestions from Jen, for Krister to decide. Script above not changed.
+Jen's suggestions. Script above not changed. Option 1 is the favourite.
 
-Overall: 001 needs to be much punchier. Full replacement lines for the video:
-- Favourite: "It's AI gone Pete Tong. His voice, none of his air miles. Pick a playlist. I'll introduce it to your mates."
-- "The real Pete's busy tonight. I'm AI. I'm always free. Pick a playlist, and I'll introduce it to your mates."
-- "Good evening. I'm not Pete Tong. I'm AI. You pick the playlist, I'll do the talking."
+VIDEO
+1. It's AI gone Pete Tong. His voice, none of his air miles. Pick a playlist. I'll introduce it to your mates.
+2. The real Pete's busy tonight. I'm AI. I'm always free. Pick a playlist, and I'll introduce it to your mates.
+3. Good evening. I'm not Pete Tong. I'm AI. You pick the playlist, I'll do the talking.
+4. Good evening. I'm Pete Tong. I'm not, obviously. I'm the AI one, with his voice and none of his air miles. Pick a playlist, and I'll introduce it to your mates.
 
-Punchier caption to match (X; for Instagram, swap the link for "Link in bio."). Keep the "AI fan project" line underneath:
-- "It's AI gone Pete Tong. Pick a playlist, he'll introduce it, you send it to a mate. https://petetongisai.com"
+X AND INSTAGRAM CAPTION (keep the "AI fan project" line; Instagram says "Link in bio." instead of the link)
+1. It's AI gone Pete Tong. He never sleeps, never gets booked and never asks for a rider. You pick the playlist, he does the chat-up line, your mate gets the link. https://petetongisai.com
+2. It's AI gone Pete Tong. Pick a playlist, he'll introduce it, you send it to a mate. https://petetongisai.com
 
-Or keep the script and change one phrase. Alternatives to "I'm a computer with his voice and none of his air miles."
-- Favourite: "I'm the AI one, with his voice and none of his air miles."
-- "I'm what happens when you leave his voice near a laptop."
-- "I'm his voice, some code and none of his air miles."
-- "I'm the one who lives in a laptop. He gets Ibiza."
+TO CHECK
+- The current script needs to be much punchier.
 ```
 
 ---
@@ -141,15 +140,24 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 **Comments**
 
 ```
-Suggestions from Jen, for Krister to decide. Script above not changed.
+Jen's suggestions. Script above not changed. Option 1 is the favourite.
 
-Pete says in the video: alternatives to "Same tunes, cheaper Pete."
-- Favourite: "Same tunes, artificial Tong."
-- "Same tunes, no pulse."
-- "Same tunes, Pete from concentrate."
-- "All of the Tong, none of the cheek."
+VIDEO
+1. The Rave Lounge is open, and the real me is on later. Until then, here's last week's show. Same tunes, artificial Tong.
+2. The Rave Lounge is open, and the real me is on later. Here's last week's show to warm you up. Same tunes, no pulse.
+3. The Rave Lounge is open, and the real me is on later. Here's last week's show to warm you up. All of the Tong, none of the cheek.
 
-X and Instagram captions: if the video line changes, "introduced by the cheaper one" should change to match, e.g. "introduced by the artificial one".
+X AND INSTAGRAM CAPTION (keep the "AI fan project" line; Instagram says "Link in bio." instead of the link)
+1. The Rave Lounge is on now on Radio 1 Dance, with the real Pete later. Until then, here's the tracklist from his last show, introduced by an artificial Tong, firmly in cheek. {dedication}
+
+DEDICATION
+1. Last week's show, back for seconds. The real Pete picked the tunes. I'm AI, so I'm all talk and no trousers. Press play.
+2. Last week's show. His tunes, my voice, your poor neighbours. Shoes off, volume up. Press play.
+3. Time to warm you up. Don't worry, I'm very good with my intros. And very quick. Last week's show. Press play.
+
+TO CHECK
+- Playlist link needed.
+- Is Pete on after 8pm? The video and caption both say so.
 ```
 
 ---
@@ -212,7 +220,16 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 **Comments**
 
 ```
+Jen's suggestions. Script above not changed. Option 1 is the favourite.
 
+VIDEO
+1. Two hours left of 2026. At midnight, these records become oldies. So do you. Be quick.
+
+X AND INSTAGRAM CAPTION (keep the "AI fan project" line; Instagram says "Link in bio." instead of the link)
+1. Two hours left to call these new. After midnight, you're just someone who likes old music. The top 2026 releases Pete played on Radio 1. {dedication}
+
+DEDICATION
+1. The Class of 2026. Top marks, terrible behaviour. I'm AI, so I copied my homework from the real Pete. Press play.
 ```
 
 ---
@@ -265,7 +282,18 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 **Comments**
 
 ```
+Jen's suggestions. Script above not changed. Option 1 is the favourite, except the caption: pick any.
 
+VIDEO
+1. Happy New Year, Pete! From your AI. I'd kiss you at midnight, but I've got no lips. Here's to 2027.
+
+X AND INSTAGRAM CAPTION (keep the "AI fan project" line)
+1. Happy New Year, Pete! 🔔 You press play. We built an entire Pete. Let's call it a draw. Here's to 2027.
+2. Happy New Year, Pete! 🔔 It took you decades to become Pete Tong. Our computer was much quicker. Here's to 2027.
+3. Happy New Year, Pete! 🔔 You've got the tunes. We've got a spare you. Shout if you fancy a night off. Here's to 2027.
+
+TO CHECK
+- Is the midnight kiss too cheeky? This post is addressed to Pete.
 ```
 
 ---
@@ -329,16 +357,22 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 **Comments**
 
 ```
-Suggestions from Jen, for Krister to decide. Script above not changed.
+Jen's suggestions. Script above not changed. Option 1 is the favourite.
 
-Pete says in the video: "it's freezing" is only true in some places, so say it's winter or similar instead.
-- Favourite: "Your head hurts, summer's miles away, and Ibiza is calling."
-- "Your head hurts, it's the middle of winter, and Ibiza is calling."
-- "Your head hurts, it's January, and Ibiza is calling."
+VIDEO
+1. Happy New Year. The real Pete lives in LA. I live in AI. Only one of us has a tan. Ibiza is calling, so close your eyes and press play. I'll talk quietly.
+2. Happy New Year. Your head hurts, it's January, and Ibiza is calling. Close your eyes and press play. I'll talk quietly.
+3. Happy New Year. Your head hurts, summer's miles away, and Ibiza is calling. Close your eyes and press play. I'll talk quietly.
 
-Or a cheekier version about Pete living in LA, which avoids the weather altogether (check he still lives there before using):
-- Favourite, full line: "Happy New Year. The real Pete lives in LA. I live in AI. Only one of us has a tan. Ibiza is calling, so close your eyes and press play. I'll talk quietly."
-- "He's got LA. I've got a LAN cable."
-- "He woke up in LA. I woke up in a laptop."
-- "He's got palm trees. I've got a cooling fan."
+X AND INSTAGRAM CAPTION (keep the "AI fan project" line; Instagram says "Link in bio." instead of the link)
+1. Ibiza is calling. Your head says let it ring 🌅 The best of Pete's summer 2026 shows, for anyone whose resolutions have already gone Pete Tong. {dedication}
+
+DEDICATION
+1. Ibiza, summer 2026. Hot, sweaty and up all night. And that's just my laptop. Press play.
+2. Ibiza, summer 2026. What happened there stays there. Except the tunes, I kept those. Clothes optional, volume isn't. Press play.
+3. Close your eyes. You're in Ibiza, it's 6am, and you've lost your mates and one shoe. No regrets. Press play.
+
+TO CHECK
+- Does Pete still live in LA? If not, use video 2 or 3.
+- The current script says "it's freezing", which isn't true everywhere.
 ```
