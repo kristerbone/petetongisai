@@ -360,7 +360,7 @@ AI fan project, not affiliated with Pete Tong or the BBC.
 Jen's suggestions. Script above not changed. Option 1 is the favourite.
 
 VIDEO
-1. Happy New Year. The real Pete lives in LA. I live in AI. Only one of us has a tan. Ibiza is calling, so close your eyes and press play. I'll talk quietly.
+1. Happy New Year. The real Pete got a summer in Ibiza. I got a software update. Only one of us has a tan. Close your eyes and press play. I'll talk quietly.
 2. Happy New Year. Your head hurts, it's January, and Ibiza is calling. Close your eyes and press play. I'll talk quietly.
 3. Happy New Year. Your head hurts, summer's miles away, and Ibiza is calling. Close your eyes and press play. I'll talk quietly.
 
@@ -373,6 +373,5 @@ DEDICATION
 3. Close your eyes. You're in Ibiza, it's 6am, and you've lost your mates and one shoe. No regrets. Press play.
 
 TO CHECK
-- Does Pete still live in LA? If not, use video 2 or 3.
 - The current script says "it's freezing", which isn't true everywhere.
 ```
