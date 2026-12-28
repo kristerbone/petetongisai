@@ -1,0 +1,27 @@
+card: playlist
+platforms:
+  - instagram
+screen:
+  title: "{playlistName}"
+  sub: 7 Aug – 6 Nov 2026
+image:
+videoLine: |-
+  Back to where it all began. The old ones, the proper ones. Link in bio, and I'll take you down memory lane.
+dedicationIntro: |-
+  Back to where it all began. The old ones, the proper ones, still sounding good. Press play and take a trip down memory lane. I'll wait.
+playlist: the-throwbacks
+playlistName:
+playlistUrl:
+dedicationUrl:
+caption:
+  x:
+  instagram: |-
+    Back to where it started ⏪ The 20 oldest records Pete dropped this autumn, from Chicago to Cybotron. Link in bio. AI-curated fan project.
+hashtags:
+  - "#PeteTong"
+  - "#ItsAIGonePete"
+  - "#Radio1Dance"
+  - "#ClassicHouse"
+  - "#90sHouse"
+notes:
+  - Check 'from Chicago to Cybotron' against the playlist's oldest tracks.

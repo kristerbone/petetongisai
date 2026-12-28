@@ -51,6 +51,8 @@ scores = json.loads(prev_path.read_text())["renders"] if prev_path.exists() else
 seen = {(r["model"], r["ref"], r["line"]) for r in scores}
 for path in sorted(glob.glob(str(ROOT / "out/*/*.wav"))):
     model = path.split("/")[-2]
+    if not (ROOT / "out" / model / "results.json").exists():  # other audio kept in out/, not bake-off renders
+        continue
     ref, line = os.path.basename(path)[:-4].split("_", 1)
     if (model, ref, line) in seen:
         continue

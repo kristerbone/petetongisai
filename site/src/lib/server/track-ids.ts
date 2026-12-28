@@ -24,7 +24,9 @@ export type TrackIdLine =
 	/** Pete says a generic line instead: no name match, the spending cap, too many renders, or a lookup failed */
 	| { status: 'generic'; reason: 'no-match' | 'off-air' | 'rate-limited' | 'unavailable' };
 
-const audioKey = (trackId: string, form: Form) => `${trackId}/${form}.wav`;
+// Part of each line's record and audio keys: change it with the voice, so every line is rendered again
+const VOICE = 'voxcpm2';
+const audioKey = (trackId: string, form: Form) => `${VOICE}/${trackId}/${form}.wav`;
 
 /**
  * A track's line in Pete's voice. Rendered once, the first time anyone needs it, then cached for
@@ -32,7 +34,7 @@ const audioKey = (trackId: string, form: Form) => `${trackId}/${form}.wav`;
  * audio lives in the TrackIds bucket. Call it again to poll while it's rendering.
  */
 export async function trackIdLine(trackId: string, form: Form, ip: string): Promise<TrackIdLine> {
-	const key = `line#${trackId}#${form}`;
+	const key = `line#${VOICE}#${trackId}#${form}`;
 	const { Item } = await db.send(new GetCommand({ TableName: Resource.TrackIds.name, Key: { key } }));
 
 	dlog('server', `trackIdLine ${trackId}/${form}: record`, Item ? { ready: !!Item.ready, renderId: Item.renderId, ageMs: Date.now() - (Item.startedAt ?? 0) } : 'none');

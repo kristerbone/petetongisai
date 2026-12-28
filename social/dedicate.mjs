@@ -7,9 +7,9 @@
 // re-run (a changed text is re-rendered, the same text reuses the take you heard), then --create.
 // --create needs AWS credentials for the project (the `petetongisai` profile, via site/scripts/with-aws.sh).
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { audioPath, here, pickPosts, postsDir } from './lib.mjs';
+import { audioPath, here, pickPosts, readPostDoc, writePost } from './lib.mjs';
 
 const SITE = 'https://petetongisai.com';
 const argv = process.argv.slice(2);
@@ -48,11 +48,11 @@ for (const post of posts) {
 	const id = out.match(/^CREATED (\S{22})$/m)?.[1];
 	if (!id) throw new Error(`${post.id}: no Dedication id came back:\n${out}`);
 	// Save the link straight away, so a later failure can't leave a Dedication we lose track of
-	const file = path.join(postsDir, `${post.id}.json`);
-	const json = JSON.parse(readFileSync(file, 'utf8'));
-	json.dedicationUrl = `${SITE}/d/${id}`;
-	writeFileSync(file, JSON.stringify(json, null, '\t') + '\n');
-	console.log(`${post.id}: ${json.dedicationUrl}`);
+	const url = `${SITE}/d/${id}`;
+	const doc = readPostDoc(post.id);
+	doc.set('dedicationUrl', url);
+	writePost(post.id, doc);
+	console.log(`${post.id}: ${url}`);
 	done++;
 }
 if (create) console.log(`\nCreated ${done} permanent Dedication${done === 1 ? '' : 's'}. Run npm run review to check the posts.`);

@@ -1,0 +1,34 @@
+card: playlist
+platforms:
+  - x
+  - instagram
+screen:
+  title: "{playlistName}"
+  sub: "Summer 2026"
+image:
+videoLine: |-
+  Happy New Year. Your head hurts, it's freezing, and Ibiza is calling. Close your eyes and press play. I'll talk quietly.
+dedicationIntro:
+playlist: ibiza-is-calling
+playlistName:
+playlistUrl:
+dedicationUrl:
+caption:
+  x: |-
+    New year, same daydream 🌅 The best of Pete's Ibiza Is Calling shows, summer 2026. {dedication}
+
+    AI fan project, not affiliated with Pete Tong or the BBC.
+  instagram: |-
+    New year, same daydream 🌅 The best of Pete's Ibiza Is Calling shows, summer 2026. Link in bio.
+
+    AI fan project, not affiliated with Pete Tong or the BBC.
+hashtags:
+  - "#PeteTong"
+  - "#ItsAIGonePete"
+  - "#Radio1Dance"
+  - "#Ibiza"
+  - "#IbizaMusic"
+notes:
+  - "Post Fri 1 Jan 2027, 5:30pm UK (any time that day works)"
+  - "Draft wording, not approved by Krister yet"
+  - "Dedication intro still to write: the one in post 008 mentions November"

@@ -1,7 +1,8 @@
-"""Pete's voice on Modal: fine-tuned Chatterbox (ADR 0002) behind a token-protected web endpoint (ADR 0004).
+"""Pete's voice on Modal: fine-tuned VoxCPM2 (ADR 0002) behind a token-protected web endpoint (ADR 0004).
 
 Usage (from voice-service/, with any venv that has `modal`, e.g. ../voice-bakeoff/.venv-chatterbox):
   modal run app.py::setup                        # once: pin the adapter + upload Reference Clips to the Volume
+                                                 # (train it first: ../voice-bakeoff/modal_voxcpm.py --finetune)
   modal run app.py::main --text "Pete Tong with you."  # render one line straight from the CLI -> out.wav
   modal deploy app.py                            # publish the web API
 
@@ -10,8 +11,8 @@ The web API is two calls, because a GPU cold start (~60s) outlasts the site's re
   GET  /renders/{id}                             -> 202 while rendering, then 200 audio/wav
 Either returns 402 {"error": "budget"} when Modal refuses work because the spending cap is reached.
 It requires a Modal proxy auth token (Modal-Key / Modal-Secret headers), which only the site's server
-holds. Each sentence is checked with Whisper; dropped words trigger a re-render, then a retry with the
-next Reference Clip.
+holds. Each render is checked with Whisper; dropped words trigger a re-render, then a retry with the
+next Reference Clip. Every render carries Resemble's inaudible Perth watermark, marking it as AI-made.
 """
 import io
 import time
@@ -22,87 +23,100 @@ import modal
 HERE = Path(__file__).parent
 VOL = "/vol"
 TOOLKIT = "/toolkit"
-TOOLKIT_COMMIT = "fac31c46ec96b37283a363a1a96c2a0e56640e03"  # gokhaneraslan/chatterbox-finetuning, Apache-2.0
-ADAPTER = f"{VOL}/voice/chatterbox-ft-e20"  # pinned copy; retraining writes to output_standard, not here
-REFS = ["ref4", "ref3", "ref2"]  # fewest dropped words in the bake-off first
-ATTEMPTS_PER_SENTENCE = 3
+TOOLKIT_COMMIT = "300e4260b509066151d623dc9c0aa922cf82232b"  # OpenBMB/VoxCPM, Apache-2.0
+MODEL_DIR = f"{VOL}/VoxCPM2"
+ADAPTER = f"{VOL}/voice/voxcpm2-ft"  # pinned copy; retraining writes to lora/, not here
+TRAINED = f"{VOL}/lora/step_0001000"
+REFS = ["ref4", "ref3", "ref2"]
+ATTEMPTS_PER_PIECE = 3
+MAX_WHOLE_CHARS = 200  # longer lines are rendered in pieces (check.chunks)
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg", "git", "libsndfile1")
     .run_commands(
-        f"git clone https://github.com/gokhaneraslan/chatterbox-finetuning {TOOLKIT}",
+        f"git clone https://github.com/OpenBMB/VoxCPM {TOOLKIT}",
         f"cd {TOOLKIT} && git checkout {TOOLKIT_COMMIT}",
-        f"pip install -r {TOOLKIT}/requirements.txt",
     )
-    .pip_install("openai-whisper==20250625", "fastapi[standard]")
-    .run_commands(
-        "python -c \"import whisper; whisper.load_model('small', device='cpu')\"",
-        # The toolkit's silence trim pulls Silero VAD via torch.hub; fetch it at build, not on every cold start
-        "python -c \"import torch; torch.hub.load('snakers4/silero-vad', 'silero_vad', trust_repo=True)\"",
-    )
+    # Versions from the toolkit's uv.lock
+    .pip_install("torch==2.10.0", "torchaudio==2.10.0", "torchcodec==0.10.0", "transformers==5.3.0", "datasets==3.6.0")
+    .run_commands(f"pip install -e {TOOLKIT}")
+    # perth needs pkg_resources, which setuptools 81 dropped
+    .pip_install("openai-whisper==20250625", "resemble-perth==1.0.1", "setuptools<81", "fastapi[standard]")
+    .run_commands("python -c \"import whisper; whisper.load_model('small', device='cpu')\"")
     .env({"TOKENIZERS_PARALLELISM": "false"})
     .add_local_python_source("check")
 )
-volume = modal.Volume.from_name("pete-voice")
-app = modal.App("pete-voice", image=image)
+volume = modal.Volume.from_name("pete-voice-voxcpm")
+app = modal.App("pete-voice-v2", image=image)
 
 
-# L40S: ~5.5s per warm two-sentence Intro vs ~14s on L4, at about the same cost per render
+# L40S: ~3.2s per warm two-sentence Intro and ~43s from cold. L4 took ~9.5s and ~83s. Compiling the
+# model (optimize=True) saves under a second per warm Intro but adds two minutes to a cold start.
 @app.cls(gpu="L40S", volumes={VOL: volume}, scaledown_window=300, max_containers=1, timeout=300)
 class Voice:
     @modal.enter()
     def load(self):
-        import os
-        import sys
+        import json
 
+        import perth
         import whisper
-
-        # The toolkit reads its paths relative to its own directory (src/config.py defaults)
-        for link, target in [("pretrained_models", f"{VOL}/pretrained_standard"), ("chatterbox_output", ADAPTER)]:
-            if not os.path.lexists(f"{TOOLKIT}/{link}"):
-                os.symlink(target, f"{TOOLKIT}/{link}")
-        os.chdir(TOOLKIT)
-        sys.path.insert(0, TOOLKIT)
-        import inference
+        from voxcpm.core import VoxCPM
+        from voxcpm.model.voxcpm import LoRAConfig
 
         t0 = time.time()
-        self.inference = inference
-        self.engine = inference.load_finetuned_engine_lora("cuda")
+        lora = json.loads(Path(ADAPTER, "lora_config.json").read_text())["lora_config"]
+        self.model = VoxCPM.from_pretrained(
+            MODEL_DIR, load_denoiser=False, optimize=False, lora_config=LoRAConfig(**lora), lora_weights_path=ADAPTER
+        )
+        self.sr = self.model.tts_model.sample_rate
         self.asr = whisper.load_model("small", device="cuda")
+        self.marker = perth.PerthImplicitWatermarker()
         print(f"loaded in {time.time() - t0:.1f}s")
 
-    def _sentence(self, text: str, ref: str, seed: int):
+    def _piece(self, text: str, ref: str, seed: int):
         import librosa
 
         from check import coverage
 
-        self.inference.set_seed(seed)
-        sr, audio = self.inference.generate_sentence_audio(
-            self.engine, text, f"{VOL}/refs/{ref}.wav", **self.inference.PARAMS
-        )
+        audio = self.model.generate(text=text, reference_wav_path=f"{VOL}/refs/{ref}.wav", seed=seed)
         if len(audio) == 0:
-            return audio, sr, 0.0, ""
-        heard = self.asr.transcribe(librosa.resample(audio, orig_sr=sr, target_sr=16000), language="en", fp16=True)
-        return audio, sr, coverage(text, heard["text"]), heard["text"].strip()
+            return audio, 0.0, ""
+        heard = self.asr.transcribe(librosa.resample(audio, orig_sr=self.sr, target_sr=16000), language="en", fp16=True)
+        return audio, coverage(text, heard["text"]), heard["text"].strip()
 
     def _line(self, text: str, ref: str) -> dict:
-        """Render each sentence (a long one clause by clause), re-rendering any that drop words.
+        """Render a line (a long one in pieces), re-rendering any piece that drops words.
         Keeps the best take of each."""
         from check import MIN_COVERAGE, chunks
 
         takes = []
-        for sent in chunks(text):
+        for piece in [text] if len(text) <= MAX_WHOLE_CHARS else chunks(text):
             best = None
-            for attempt in range(ATTEMPTS_PER_SENTENCE):
-                audio, sr, cov, heard = self._sentence(sent, ref, seed=42 + attempt)
-                print(f"[{ref} #{attempt}] {cov:.2f} {sent!r} -> {heard!r}")
+            for attempt in range(ATTEMPTS_PER_PIECE):
+                audio, cov, heard = self._piece(piece, ref, seed=42 + attempt)
+                print(f"[{ref} #{attempt}] {cov:.2f} {piece!r} -> {heard!r}")
                 if best is None or cov > best["coverage"]:
-                    best = {"audio": audio, "sr": sr, "coverage": cov}
+                    best = {"audio": audio, "coverage": cov}
                 if cov >= MIN_COVERAGE:
                     break
             takes.append(best)
         return {"ref": ref, "takes": takes, "coverage": min(t["coverage"] for t in takes)}
+
+    def _watermark(self, audio):
+        """Add Perth's mark. It works at a lower sample rate than the voice, so only the difference
+        it makes is added to the original, which keeps the top end."""
+        import librosa
+
+        low_sr = self.marker.perth_net.hp.sample_rate
+        low = librosa.resample(audio, orig_sr=self.sr, target_sr=low_sr)
+        marked = self.marker.apply_watermark(low, sample_rate=low_sr)
+        n = min(len(low), len(marked))
+        mark = librosa.resample(marked[:n] - low[:n], orig_sr=low_sr, target_sr=self.sr)
+        out = audio.copy()
+        n = min(len(out), len(mark))
+        out[:n] += mark[:n]
+        return out
 
     @modal.method()
     def render(self, text: str, ref: str | None = None) -> dict:
@@ -119,11 +133,10 @@ class Voice:
                 best = line
             if line["coverage"] >= MIN_COVERAGE:
                 break
-        sr = best["takes"][0]["sr"]
-        gap = np.zeros(int(sr * 0.2), dtype=np.float32)
+        gap = np.zeros(int(self.sr * 0.2), dtype=np.float32)
         audio = np.concatenate([x for t in best["takes"] for x in (t["audio"], gap)])
         buf = io.BytesIO()
-        sf.write(buf, audio, sr, format="WAV")
+        sf.write(buf, self._watermark(audio), self.sr, format="WAV", subtype="PCM_16")
         return {
             "wav": buf.getvalue(),
             "ref": best["ref"],
@@ -196,16 +209,19 @@ def api():
     return web
 
 
-@app.function(volumes={VOL: volume}, timeout=600)
+@app.function(volumes={VOL: volume}, timeout=1800)
 def pin_assets(refs: dict[str, bytes]):
     import shutil
 
-    shutil.copytree(f"{VOL}/output_standard/new_lang_adapter", f"{ADAPTER}/new_lang_adapter", dirs_exist_ok=True)
+    from huggingface_hub import snapshot_download
+
+    snapshot_download("openbmb/VoxCPM2", local_dir=MODEL_DIR)
+    shutil.copytree(TRAINED, ADAPTER, dirs_exist_ok=True, ignore=shutil.ignore_patterns("optimizer*", "scheduler*"))
     Path(f"{VOL}/refs").mkdir(exist_ok=True)
     for name, data in refs.items():
         Path(f"{VOL}/refs/{name}.wav").write_bytes(data)
     volume.commit()
-    print(f"adapter pinned at {ADAPTER}; refs: {sorted(refs)}")
+    print(f"adapter pinned at {ADAPTER}: {sorted(p.name for p in Path(ADAPTER).iterdir())}; refs: {sorted(refs)}")
 
 
 @app.local_entrypoint()
